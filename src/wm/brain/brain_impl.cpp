@@ -12,7 +12,7 @@
 #include <tbox/base/log.h>
 #include <tbox/base/defines.h>
 
-#include "actions/wash_program_action.h"
+#include "actions/wash_program.h"
 #include "common/display_name.h"
 
 namespace hevake {
@@ -155,7 +155,7 @@ void BrainImpl::startWork()
   last_mode_ = app_ctx_.hmi().washMode();
   const int water_level = app_ctx_.hmi().waterLevel();
 
-  work_action_ = new WashProgramAction(*this, last_mode_, water_level);
+  work_action_ = new WashProgram(*this, last_mode_, water_level);
   work_action_->setFinishCallback(
     [this](bool is_succ, const tbox::flow::Action::Reason &reason,
            const tbox::flow::Action::Trace &trace) {

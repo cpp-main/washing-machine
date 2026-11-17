@@ -11,7 +11,7 @@
 #include <tbox/flow/to_graphviz.h>
 #include <tbox/terminal/helper.h>
 
-#include "actions/wash_program_action.h"
+#include "actions/wash_program.h"
 
 namespace hevake {
 namespace washing_machine {

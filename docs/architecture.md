@@ -1,22 +1,18 @@
 # 总体架构
 
-## 1. 设计目标与参考工程
+## 1. 设计目标
 
 本程序是一个**行为仿真器**：不驱动真实硬件，而是用软件模拟洗衣机的外设、面板、物理过程与工作流程。
 
-- 框架风格参考 `control_center-1`：
-  - `tbox::main::Module` 树 + `App + AppContext + SubModule + Parent` 的父子模块委派模式；
-  - HMI 等模块只通过 `Parent` 接口向上汇报，不直接依赖 `App` 实现。
-- brain 设计重点参考 `wlabs-cc/control_center/src/brain`：
-  - 顶层主状态机使用 cpp-tbox `modules/flow` 的 `StateMachine`；
-  - 事件总线使用 `tbox::flow::EventPublisherImpl`；
-  - 工作流程由 `tbox::flow` 动作树组装，动作基类派生自 `tbox::flow::EventAction`；
-  - 动作通过 `BrainContext` 访问 brain 内部资源。
-- 构建方式参考 `protocal-adapter`：
-  - `src/apps.cpp` 注册 App；
-  - 子模块编译为 `libwm.a`；
-  - `config/default.conf` 作为 tbox main 的配置文件；
-  - Makefile 构建。
+架构要点：
+
+- 基于 `tbox::main::Module` 的模块树，采用 `App + AppContext + SubModule + Parent` 的父子模块委派模式；
+- 子模块只通过各自的 `Parent` 接口向上汇报，不直接依赖 `App` 实现；
+- 顶层主状态机使用 cpp-tbox `modules/flow` 的 `StateMachine`；
+- 事件总线使用 `tbox::flow::EventPublisherImpl`；
+- 工作流程由 `tbox::flow` 动作树组装，动作基类派生自 `tbox::flow::EventAction`；
+- 动作通过 `BrainContext` 访问 brain 内部资源；
+- `src/apps.cpp` 注册 App，子模块编译为 `libwm.a`，`config/default.conf` 作为配置文件，Makefile 构建。
 
 ## 2. 进程入口与模块树
 
@@ -153,7 +149,7 @@ BrainImpl::publishEvent()
 步骤 Action block(Reason(故障码))
         │ 逐级向上
         ▼
-WashProgramAction（SequenceAction 阻塞回调）
+WashProgram（SequenceAction 阻塞回调）
         │
         ▼
 BrainImpl::onWorkActionBlocked()
@@ -164,7 +160,7 @@ BrainImpl::onWorkActionBlocked()
 ### 6.4 动作结束
 
 ```text
-WashProgramAction finish()
+WashProgram finish()
         │
         ▼
 BrainImpl::onWorkActionFinished()

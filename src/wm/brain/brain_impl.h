@@ -28,11 +28,11 @@
 namespace hevake {
 namespace washing_machine {
 
-class WashProgramAction;
+class WashProgram;
 
 //! 工作调度模块
 //! 顶层主状态机：空闲中 / 工作中 / 暂停中
-//! 工作流程由 WashProgramAction 及各个步骤 Action 完成
+//! 工作流程由 WashProgram 及各个步骤 Action 完成
 class BrainImpl : public SubModule,
                   public Brain,
                   public BrainContext,
@@ -112,7 +112,7 @@ class BrainImpl : public SubModule,
   tbox::event::TimerEvent *tick_timer_ = nullptr;
   tbox::event::TimerEvent *idle_sleep_timer_ = nullptr;
 
-  WashProgramAction *work_action_ = nullptr;
+  WashProgram *work_action_ = nullptr;
 
   PowerMode power_mode_ = PowerMode::kSleep;
 

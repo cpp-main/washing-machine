@@ -8,7 +8,7 @@
 | 快洗 | `Quick` | 省略浸泡，缩短揉洗/脱水 |
 | 脱水 | `Spin` | 只排水并脱水 |
 
-模式由 HMI 的模式按钮循环切换，启动时由 `BrainImpl::startWork()` 读取并构造对应 `WashProgramAction`。
+模式由 HMI 的模式按钮循环切换，启动时由 `BrainImpl::startWork()` 读取并构造对应 `WashProgram`。
 
 ## 2. 程序流程
 

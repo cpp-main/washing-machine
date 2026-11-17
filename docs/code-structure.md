@@ -72,7 +72,7 @@ washing_machine/
                 ├── motor_action.h/.cpp         # 电机
                 ├── wash_action.h/.cpp          # 揉洗（重复正反转）
                 ├── spin_action.h/.cpp          # 脱水
-                └── wash_program_action.h/.cpp  # 程序组装与剩余时间
+                └── wash_program.h/.cpp  # 程序组装与剩余时间
 ```
 
 ## 2. 构建

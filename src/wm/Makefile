@@ -47,7 +47,7 @@ OBJECTS = \
 	brain/actions/motor_action.o \
 	brain/actions/wash_action.o \
 	brain/actions/spin_action.o \
-	brain/actions/wash_program_action.o \
+	brain/actions/wash_program.o \
 
 CXXFLAGS := -std=c++17 -I. -I$(HOME)/.tbox/include/ -fPIC -MMD -MP -DMODULE_ID='"wash"'
 DEPS = $(OBJECTS:.o=.d)

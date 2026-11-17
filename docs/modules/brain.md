@@ -66,7 +66,7 @@ event_publisher()
 | `event_publisher_` | `tbox::flow::EventPublisherImpl`，向动作与 Brain 自身广播事件 |
 | `tick_timer_` | 每 `spine.tickMs()` 触发，刷新剩余时间/当前动作 |
 | `idle_sleep_timer_` | 空闲自动休眠定时器（一次性） |
-| `work_action_` | 当前 `WashProgramAction`，同一时刻最多一个 |
+| `work_action_` | 当前 `WashProgram`，同一时刻最多一个 |
 | `power_mode_` | 当前电源模式 |
 | `active_fault_` | 当前活动故障（同一时刻只记录一个） |
 | `fault_water_level_` | 发生进/排水故障时的水位，用于判断自动消除 |
@@ -216,7 +216,7 @@ bool BrainImpl::onEvent(tbox::flow::Event event)
 
 ## 6. 动作详解
 
-动作树顶层是 `WashProgramAction`，内部由 `SequenceAction` 组合步骤；步骤内部可能再嵌套 `RepeatAction` / `SequenceAction` / `MotorAction`。
+动作树顶层是 `WashProgram`，内部由 `SequenceAction` 组合步骤；步骤内部可能再嵌套 `RepeatAction` / `SequenceAction` / `MotorAction`。
 
 ### 6.1 FillAction — 进水
 
@@ -297,7 +297,7 @@ SequenceAction
 - 暂停/停止时关闭定时器并 `forceStop()` 搅动序列；
 - 若上一次搅动尚未结束，本次触发跳过。
 
-### 6.7 WashProgramAction — 洗衣程序
+### 6.7 WashProgram — 洗衣程序
 
 - 构造时按模式创建步骤并加入 `SequenceAction(kAnyFail)`；
 - 子动作完成回调 → `finish()`；子动作阻塞回调 → `block()`；
@@ -308,7 +308,7 @@ SequenceAction
 
 ## 7. 洗衣程序构成
 
-定义在 `WashProgramAction::build*Program()`：
+定义在 `WashProgram::build*Program()`：
 
 ### 正常洗 Normal
 
@@ -340,7 +340,7 @@ SequenceAction
 1. 停止并删除上一个 `work_action_`；
 2. 清空故障与上报缓存；
 3. 读取 HMI 当前模式与水位；
-4. 创建 `WashProgramAction(*this, mode, water_level)`；
+4. 创建 `WashProgram(*this, mode, water_level)`；
 5. 注册完成/阻塞回调；
 6. 调用 `start()`；失败则 `runNext(publishEvent(kWorkFailed))`。
 

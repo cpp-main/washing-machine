@@ -6,8 +6,8 @@
  * see the LICENSE file in the project root for full license text.
  */
 
-#ifndef WASHING_MACHINE_WASH_PROGRAM_ACTION_H
-#define WASHING_MACHINE_WASH_PROGRAM_ACTION_H
+#ifndef WASHING_MACHINE_WASH_PROGRAM_H
+#define WASHING_MACHINE_WASH_PROGRAM_H
 
 #include <vector>
 
@@ -27,10 +27,10 @@ class StepAction;
 
 //! 洗衣程序动作
 //! 内部用 SequenceAction 串联各个步骤动作（进水/浸泡/揉洗/排水/脱水）
-class WashProgramAction : public EventAction {
+class WashProgram : public EventAction {
  public:
-  WashProgramAction(BrainContext &brain_ctx, WashMode mode, int target_water_level);
-  virtual ~WashProgramAction();
+  WashProgram(BrainContext &brain_ctx, WashMode mode, int target_water_level);
+  virtual ~WashProgram();
 
   virtual uint32_t remainingSecs() const override;
   virtual void toJson(tbox::Json &js) const override;
@@ -65,4 +65,4 @@ class WashProgramAction : public EventAction {
 }
 }
 
-#endif //WASHING_MACHINE_WASH_PROGRAM_ACTION_H
+#endif //WASHING_MACHINE_WASH_PROGRAM_H

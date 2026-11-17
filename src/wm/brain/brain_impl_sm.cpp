@@ -10,7 +10,7 @@
 
 #include <tbox/base/log.h>
 
-#include "actions/wash_program_action.h"
+#include "actions/wash_program.h"
 #include "common/display_name.h"
 
 namespace hevake {
