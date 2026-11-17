@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+
+# Copyright (c) 2026 Hevake Lee <hevake@126.com>
+#
+# This file is part of washing_machine.
+# Use of this source code is governed by the MIT license,
+# see the LICENSE file in the project root for full license text.
+#
+
 """Generate the washing machine buzzer audio files.
 
 Usage:

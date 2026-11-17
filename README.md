@@ -1,5 +1,7 @@
 # washing_machine
 
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 基于 [cpp-tbox](https://github.com/cpp-main/cpp-tbox) 框架实现的洗衣机模拟程序。
 
 - 框架风格参考 `control_center-1`：`App + AppContext + SubModule + Parent` 的父子模块委派模式；
@@ -552,3 +554,11 @@ WashProgramAction                     （Composite/流程动作）
 `spine` 内部维护仿真时钟，每 `sim_tick_ms` 推进 `sim_tick_ms × sim_time_scale` 仿真毫秒。
 `brain` 的所有步骤时长、故障阈值均使用仿真时间，因此调整 `sim_time_scale` 可整体加速/减速演示。
 这两个参数以及进排水时间、揉洗换向周期等均由 `config` 模块统一加载。
+
+---
+
+## 许可
+
+本项目采用 [MIT License](LICENSE) 开源协议。
+
+Copyright (c) 2026 Hevake Lee <hevake@126.com>
