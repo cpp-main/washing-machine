@@ -29,7 +29,7 @@ void onUserActivity();
 void onLidStatusChanged(bool is_open);
 WorkState workState() const;
 
-// 传感器上报（由 Spine 调用）
+// 传感器上报（由 App 从 Spine::Parent 转发）
 void onWaterLevelChanged(int level);
 void onDrumRotationChanged(bool is_rotating);
 ```

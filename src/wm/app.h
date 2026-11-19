@@ -23,6 +23,7 @@ namespace washing_machine {
 class App : public tbox::main::Module,
             public AppContext,
             public Hmi::Parent,
+            public Spine::Parent,
             public Brain::Parent
 {
  public:
@@ -53,6 +54,10 @@ class App : public tbox::main::Module,
   virtual void on_Hmi_powerPressed() override;
   virtual void on_Hmi_userActivity() override;
   virtual void on_Hmi_lidStatusChanged(bool is_open) override;
+
+  //! Spine 上报
+  virtual void on_Spine_waterLevelChanged(int level) override;
+  virtual void on_Spine_drumRotationChanged(bool is_rotating) override;
 
   //! Brain 上报
   virtual void on_Brain_workStateChanged(WorkState state) override;

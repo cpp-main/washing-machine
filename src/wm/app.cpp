@@ -53,7 +53,7 @@ App::App(tbox::main::Context &ctx)
     hmi_ = hmi;
   }
   {
-    auto spine = new SpineImpl(*this);
+    auto spine = new SpineImpl(*this, *this);
     add(spine);
     spine_ = spine;
   }
@@ -154,6 +154,16 @@ void App::on_Hmi_lidStatusChanged(bool is_open)
 {
   LogInfo("[APP] HMI lid status: %s", is_open ? "open" : "closed");
   brain_->onLidStatusChanged(is_open);
+}
+
+void App::on_Spine_waterLevelChanged(int level)
+{
+  brain_->onWaterLevelChanged(level);
+}
+
+void App::on_Spine_drumRotationChanged(bool is_rotating)
+{
+  brain_->onDrumRotationChanged(is_rotating);
 }
 
 void App::on_Brain_workStateChanged(WorkState state)

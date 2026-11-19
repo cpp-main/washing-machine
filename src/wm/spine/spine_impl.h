@@ -30,7 +30,7 @@ class SpineImpl : public SubModule,
                   public Spine
 {
  public:
-  explicit SpineImpl(AppContext &app_ctx);
+  explicit SpineImpl(AppContext &app_ctx, Spine::Parent &parent);
   virtual ~SpineImpl();
 
  protected:
@@ -71,7 +71,7 @@ class SpineImpl : public SubModule,
   void updateWater(uint64_t delta_sim_ms);
   void logWaterLevelSensor() const;
 
-  //! 水位 / 滚筒旋转状态发生变化时向 brain 的动作发布事件
+  //! 水位 / 滚筒旋转状态发生变化时通过 Parent 上报给 App，由 App 转给 brain 的动作
   void publishWaterLevelChanged();
   void publishDrumRotationIfChanged(bool old_rotating);
 
@@ -95,6 +95,8 @@ class SpineImpl : public SubModule,
   void setSimWaterLevel(int level);
 
  private:
+  Spine::Parent &parent_;
+
   tbox::event::TimerEvent *tick_timer_ = nullptr;
 
   tbox::websocket::server::WsServer *ws_server_ = nullptr;

@@ -95,6 +95,10 @@ Hmi::Parent  ← App
   on_Hmi_userActivity()
   on_Hmi_lidStatusChanged(bool)
 
+Spine::Parent ← App
+  on_Spine_waterLevelChanged(int)
+  on_Spine_drumRotationChanged(bool)
+
 Brain::Parent ← App
   on_Brain_workStateChanged(WorkState)
   on_Brain_remainingTimeChanged(uint32_t)
@@ -106,6 +110,7 @@ Brain::Parent ← App
 `App` 只做转发：
 
 - HMI 按钮/机盖 → `App` → `Brain`；
+- Spine 水位/滚筒传感器 → `App` → `Brain`；
 - Brain 工作状态/剩余时间/当前动作/完成事件 → `App` → `HMI`（显示与蜂鸣器）。
 
 ## 6. 典型数据流
@@ -132,9 +137,13 @@ BrainImpl::onStartPausePressed() / onStopPressed() / onPowerPressed()
 
 ```text
 SpineImpl（仿真实钟推进，水位/电机状态变化）
-        │  Brain::onWaterLevelChanged() / onDrumRotationChanged()
+        │  Spine::Parent
         ▼
-BrainImpl::publishEvent()
+App
+        │
+        ▼
+BrainImpl::onWaterLevelChanged() / onDrumRotationChanged()
+        │  publishEvent()
         │
         ├──▶ main_sm_（传感器事件不驱动主状态机，避免递归）
         └──▶ event_publisher_

@@ -17,8 +17,9 @@
 namespace hevake {
 namespace washing_machine {
 
-SpineImpl::SpineImpl(AppContext &app_ctx)
+SpineImpl::SpineImpl(AppContext &app_ctx, Spine::Parent &parent)
   : SubModule("spine", app_ctx)
+  , parent_(parent)
 {
   tick_timer_ = ctx().loop()->newTimerEvent("spine_tick");
 }
@@ -163,14 +164,14 @@ void SpineImpl::logWaterLevelSensor() const
 
 void SpineImpl::publishWaterLevelChanged()
 {
-  app_ctx_.brain().onWaterLevelChanged(water_level_);
+  parent_.on_Spine_waterLevelChanged(water_level_);
 }
 
 void SpineImpl::publishDrumRotationIfChanged(bool old_rotating)
 {
   const bool is_rotating = isDrumRotating();
   if (is_rotating != old_rotating)
-    app_ctx_.brain().onDrumRotationChanged(is_rotating);
+    parent_.on_Spine_drumRotationChanged(is_rotating);
 }
 
 void SpineImpl::setInletValve(Valve state)

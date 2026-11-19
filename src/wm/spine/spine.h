@@ -61,6 +61,13 @@ class Spine {
   virtual int timeScale() const = 0;        //!< 仿真倍速：1 真实秒 = timeScale 仿真秒
   virtual uint32_t estimateFillSecs(int levels) const = 0;
   virtual uint32_t estimateDrainSecs(int levels) const = 0;
+
+ public:  //! 上报的接口
+  class Parent {
+   public:
+    virtual void on_Spine_waterLevelChanged(int level) = 0;
+    virtual void on_Spine_drumRotationChanged(bool is_rotating) = 0;
+  };
 };
 
 }

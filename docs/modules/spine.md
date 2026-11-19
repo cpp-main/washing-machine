@@ -10,7 +10,7 @@ Spine 是被动的“执行与感知机构”抽象层，负责：
 - 根据阀门/电机状态推进水位模型；
 - 提供传感器读数（水位、滚筒旋转、阀门状态、电机速度/方向、电源模式）；
 - 接收执行命令（开关阀、启停电机）；
-- 在传感器状态变化时通过 `Brain` 上报，由 Brain 转换为事件；
+- 在传感器状态变化时通过 `Spine::Parent` 上报给 `App`，由 `App` 转给 Brain 转换为事件；
 - 提供外设页面 `/spine` 与 WebSocket `/spine/ws`，用于观察和注入模拟故障。
 
 Spine 不知道洗衣规则，也不做故障判定；它只提供“世界状态”。
@@ -153,18 +153,28 @@ return motor_speed_ != Stop && !sim_motor_error_;
 
 ## 6. 传感器上报
 
-Spine 不直接发布事件，而是调用 Brain 的模块级回调：
+Spine 不直接发布事件，也不直接调用 Brain，而是通过 `Spine::Parent` 向 `App` 上报：
+
+```cpp
+class Spine::Parent {
+  virtual void on_Spine_waterLevelChanged(int level) = 0;
+  virtual void on_Spine_drumRotationChanged(bool is_rotating) = 0;
+};
+```
 
 ```cpp
 publishWaterLevelChanged():
-    app_ctx_.brain().onWaterLevelChanged(water_level_);
+    parent_.on_Spine_waterLevelChanged(water_level_);
 
 publishDrumRotationIfChanged(old):
     如果 isDrumRotating() != old:
-        app_ctx_.brain().onDrumRotationChanged(is_rotating);
+        parent_.on_Spine_drumRotationChanged(is_rotating);
 ```
 
-`BrainImpl` 把这些回调转换为 `kWaterLevelChanged` / `kDrumRotationChanged` 事件，再广播给动作订阅者。这样事件总线的所有权保持在 Brain 内，Spine 只负责“报告物理事实”。
+`App` 实现 `Spine::Parent`，把上报原样转给 `BrainImpl::onWaterLevelChanged()` /
+`onDrumRotationChanged()`。`BrainImpl` 再把这些回调转换为 `kWaterLevelChanged` /
+`kDrumRotationChanged` 事件，广播给动作订阅者。这样事件总线的所有权保持在 Brain 内，
+Spine 只负责“报告物理事实”，并且不依赖 Brain 模块。
 
 ## 7. 模拟故障
 
